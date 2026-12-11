@@ -2,7 +2,7 @@
 
 One packing queue for Shopee, Lazada and TikTok Shop orders: stock is checked before you pack (short stock blocks the pack), courier tracking is captured once, and the buyer message is drafted for you.
 
-- **Landing page:** [`landing.html`](landing.html)
+- **Landing page:** [`dist/index.html`](dist/index.html)
 - **App:** [`index.html`](index.html)
 - **Non-technical user guide:** [`docs/USER-GUIDE.md`](docs/USER-GUIDE.md)
 - **Technical documentation:** [`docs/TECHNICAL.md`](docs/TECHNICAL.md)
