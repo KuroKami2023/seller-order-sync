@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SellerHub · Order Sync for Marketplace Sellers</title>
+<meta name="description" content="Shopee, Lazada and TikTok Shop orders in one packing queue — stock checked before you pack, tracking captured once, buyer message drafted for you.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23c93a1d'/><text x='50' y='70' font-size='60' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>S</text></svg>">
+<style>
+:root{--plum:#1a1225;--plum2:#251832;--orange:#ee4d2d;--orange-deep:#c93a1d;--bg:#f2f3f5;--card:#ffffff;--ink:#1f1a24;--muted:#6d6875;--line:#e2dee6;--display:"Archivo",system-ui,sans-serif;--text:"Manrope",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+::selection{background:var(--orange-deep);color:#fff}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:clamp(18px,4.5vw,56px)}
+.nav{position:sticky;top:0;z-index:20;background:rgba(26,18,37,.96);backdrop-filter:blur(8px)}
+.nav-in{display:flex;align-items:center;gap:26px;padding-top:13px;padding-bottom:13px}
+.brand{display:inline-flex;gap:10px;align-items:center;color:#fff;text-decoration:none;font-family:var(--display);font-weight:850;font-size:1.08rem;letter-spacing:-.02em}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:var(--orange-deep);display:grid;place-items:center;color:#fff}
+.brand-mark svg{width:19px;height:19px}
+.nav-links{display:flex;gap:22px;margin-left:auto}
+.nav-links a{color:#c4b8d4;text-decoration:none;font-weight:600;font-size:14px}
+.nav-links a:hover{color:#fff}
+@media(max-width:640px){.nav-links{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:8px;background:var(--orange-deep);color:#fff;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--orange-deep);transition:filter 160ms}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:transparent;color:#e9defc;border-color:rgba(255,255,255,.3)}
+.btn.ghost:hover{background:rgba(255,255,255,.08);filter:none}
+.hero{background:linear-gradient(160deg,var(--plum) 0%,var(--plum2) 70%,#38162a 100%);color:#e9defc;padding:58px 0 84px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1.1fr;gap:44px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#ff9c85}
+.hero h1{font-family:var(--display);font-weight:850;font-size:clamp(2.1rem,4.8vw,3.5rem);line-height:1.04;letter-spacing:-.03em;color:#fff;margin-top:14px}
+.hero h1 .hl{color:var(--orange)}
+.hero .sub{color:#bfa9d9;max-width:46ch;margin-top:16px;font-size:clamp(1rem,1.5vw,1.12rem)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.stats{display:flex;flex-wrap:wrap;gap:26px;margin-top:30px;border-top:1px solid rgba(255,255,255,.16);padding-top:20px}
+.stat .n{font-family:var(--display);font-weight:850;font-size:1.35rem;color:#fff;line-height:1.1}
+.stat .l{color:#9d8ab5;font-size:12px;font-weight:600;margin-top:3px}
+.plats{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px;align-items:center}
+.plats span{font-size:12px;font-weight:800;color:#fff;border-radius:7px;padding:5px 12px;letter-spacing:.02em}
+.plats .p-shopee{background:#ee4d2d}
+.plats .p-lazada{background:#2633c9}
+.plats .p-tiktok{background:#161823;border:1px solid rgba(255,255,255,.3)}
+.plats small{color:#9d8ab5;font-weight:600;margin-left:2px}
+.browser{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 34px 80px rgba(8,2,16,.55);border:1px solid rgba(255,255,255,.22)}
+.browser-bar{display:flex;align-items:center;gap:7px;background:#efe9f5;padding:10px 14px;border-bottom:1px solid var(--line)}
+.dot{width:10px;height:10px;border-radius:50%}
+.browser-bar .url{margin-left:10px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:3px 12px;font-size:12px;color:var(--muted);font-weight:600}
+.browser img{width:100%;height:auto;display:block}
+.section{padding:72px 0 0}
+.section h2{font-family:var(--display);font-weight:850;font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.025em;color:var(--plum)}
+.section .lead{color:var(--muted);max-width:58ch;margin-top:10px}
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+@media(max-width:800px){.pains{grid-template-columns:1fr}}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.pain .ic{width:40px;height:40px;border-radius:10px;background:#fdeee9;color:var(--orange-deep);display:grid;place-items:center;margin-bottom:14px}
+.pain .ic svg{width:20px;height:20px}
+.pain h3{font-family:var(--display);font-weight:800;font-size:1.02rem;color:var(--plum)}
+.pain p{color:var(--muted);font-size:14px;margin-top:7px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+.step{background:var(--plum);border-radius:14px;padding:24px;color:#e9defc}
+.step .no{font-family:var(--display);font-weight:850;font-size:.8rem;color:var(--orange);letter-spacing:.14em}
+.step h3{font-family:var(--display);font-weight:800;font-size:1.05rem;margin-top:9px;color:#fff}
+.step p{color:#bfa9d9;font-size:14px;margin-top:7px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+@media(max-width:900px){.features{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.features{grid-template-columns:1fr}}
+.feat{display:flex;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:19px}
+.feat .ic{width:38px;height:38px;border-radius:9px;background:#fdeee9;color:var(--orange-deep);display:grid;place-items:center;flex:none}
+.feat .ic svg{width:19px;height:19px}
+.feat h3{font-size:.98rem;font-weight:800;color:var(--plum)}
+.feat p{color:var(--muted);font-size:13.5px;margin-top:4px}
+.cta-band{margin-top:72px;background:linear-gradient(120deg,var(--plum),#38162a);border-radius:22px;padding:clamp(28px,5vw,52px);display:grid;grid-template-columns:1.4fr auto;gap:24px;align-items:center;color:#e9defc}
+@media(max-width:760px){.cta-band{grid-template-columns:1fr}}
+.cta-band h2{color:#fff}
+.cta-band p{color:#bfa9d9;margin-top:8px;max-width:48ch}
+.foot{padding:44px 0 54px;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-top:1px solid var(--line);margin-top:64px}
+.foot a{color:var(--orange-deep);font-weight:700;text-decoration:none}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 600ms ease,transform 600ms cubic-bezier(.23,1,.32,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+.back-fab{position:fixed;right:16px;bottom:16px;z-index:80;display:inline-flex;align-items:center;gap:8px;background:var(--orange-deep);color:#fff;text-decoration:none;font-weight:800;font-size:13.5px;padding:11px 18px;border-radius:999px;box-shadow:0 10px 26px rgba(16,24,40,.35);border:1px solid rgba(255,255,255,.25)}
+.back-fab:hover{filter:brightness(1.12)}
+.back-fab svg{width:15px;height:15px;flex:none}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Product">
+  <div class="wrap nav-in">
+    <a class="brand" href="landing.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>SellerHub</a>
+    <div class="nav-links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#problems">The problem</a></div>
+    <a class="btn" href="index.html" style="margin-left:auto">Open SellerHub</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">For marketplace sellers</p>
+      <h1>Pack every order. <span class="hl">Never oversell.</span></h1>
+      <p class="sub">SellerHub puts your Shopee, Lazada and TikTok Shop orders in one packing queue — stock checked before you pack, tracking captured once, buyer message drafted for you.</p>
+      <div class="cta-row">
+        <a class="btn" href="index.html">Pack the sample orders</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <div class="stats" aria-label="Sample shop at a glance">
+        <div class="stat"><p class="n">6 orders</p><p class="l">in the sample shop</p></div>
+        <div class="stat"><p class="n">3 to pack</p><p class="l">waiting right now</p></div>
+        <div class="stat"><p class="n">2 low SKUs</p><p class="l">flagged for restock</p></div>
+      </div>
+      <div class="plats" aria-label="Supported marketplaces">
+        <span class="p-shopee">Shopee</span><span class="p-lazada">Lazada</span><span class="p-tiktok">TikTok Shop</span>
+        <small>Import from any of them as CSV</small>
+      </div>
+    </div>
+    <div class="browser">
+      <div class="browser-bar" aria-hidden="true"><span class="dot" style="background:#ee4d2d"></span><span class="dot" style="background:#e8b93e"></span><span class="dot" style="background:#3aa655"></span><span class="url">sellerhub · packing queue</span></div>
+      <img src="assets/seller-order-sync-tool.webp" width="1280" height="800" alt="SellerHub app: packing queue with order statuses, tracking inputs and stock levels">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="section" id="problems">
+    <h2>Selling on three apps, packing in chaos</h2>
+    <p class="lead">Marketplace dashboards are great at taking orders. They're not built for the back room where you actually pack them.</p>
+    <div class="pains">
+      <article class="pain reveal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><h3>You oversold the last mug</h3><p>Stock lives in a spreadsheet nobody updates during a sale. The order confirms, the shelf is empty, the cancellation lands.</p></article>
+      <article class="pain reveal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 9h8M8 13h5"/></svg></span><h3>Tracking numbers in three chat apps</h3><p>Couriers, waybills and “shipped na po” screenshots scattered across chats — nobody can answer “where's my parcel?” quickly.</p></article>
+      <article class="pain reveal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg></span><h3>“Asan na po order ko?” — six times today</h3><p>Every buyer asks. Every answer is typed from memory, sometimes with the wrong tracking number.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <h2>From order notification to doorstep</h2>
+    <div class="steps">
+      <article class="step reveal"><p class="no">STEP 01</p><h3>Orders land in one queue</h3><p>Import orders from any marketplace CSV — platform, buyer, SKU, quantity, courier. Known orders are never imported twice.</p></article>
+      <article class="step reveal"><p class="no">STEP 02</p><h3>Pack — stock-checked</h3><p>Packing deducts stock instantly. Short on an item? Packing is blocked and you're told exactly how many you're short.</p></article>
+      <article class="step reveal"><p class="no">STEP 03</p><h3>Ship &amp; message</h3><p>Paste the tracking number once, mark shipped, and copy the ready-made buyer message with it included.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <h2>Made for the packing table</h2>
+    <div class="features">
+      <article class="feat reveal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><div><h3>Stock-checked packing</h3><p>Can't pack what you don't have. Short stock blocks the pack and names the shortage.</p></div></article>
+      <article class="feat reveal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><div><h3>Inventory with reorder alerts</h3><p>Editable stock per SKU, flagged when it drops to your reorder point.</p></div></article>
+      <article class="feat reveal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><div><h3>Tracking in one place</h3><p>Courier + tracking number stored on the order itself — no more hunting through chats.</p></div></article>
+      <article class="feat reveal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg></span><div><h3>Buyer message drafts</h3><p>A polite shipped-message with the tracking number filled in, ready to paste into marketplace chat.</p></div></article>
+      <article class="feat reveal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg></span><div><h3>CSV in, CSV out</h3><p>Import orders, export the full order book with statuses and tracking — your records, portable.</p></div></article>
+      <article class="feat reveal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><div><h3>Printable packing list</h3><p>One click prints the queue for the packing table — orders, items, quantities, couriers.</p></div></article>
+    </div>
+  </section>
+
+  <div class="cta-band reveal">
+    <div><h2>Try the sample shop</h2><p>One order is deliberately short on stock — try to pack it, get blocked, restock, then ship it with a buyer message.</p></div>
+    <a class="btn" href="index.html" style="font-size:16px;padding:16px 28px">Pack the sample orders</a>
+  </div>
+
+  <footer class="foot">
+    <span>SellerHub · Order Sync — demo build, fictional sample shop. Marketplace names are the sellers' own channels; this tool is independent.</span>
+    
+  <span><a href="https://github.com/KuroKami2023/gerome-blanco-portfolio/tree/main/seller-order-sync" target="_blank" rel="noopener">Source &amp; documentation</a></span>
+</footer>
+</main>
+
+<script>
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { document.querySelectorAll(".reveal").forEach(function (e) { e.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(function (e) { io.observe(e); });
+})();
+</script>
+<a class="back-fab" href="https://gerome-blanco.vercel.app" aria-label="Back to portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>Back to portfolio</a>
+</body>
+</html>

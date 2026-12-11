@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seller Order Sync · Gerome Blanco</title>
+<meta name="description" content="Marketplace orders in one packing queue: stock checked before you pack, courier tracking recorded, and a buyer message drafted for every shipment.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23c93a1d'/><text x='50' y='70' font-size='60' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>S</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f2f3f5;--surface:#ffffff;--ink:#1f1a24;--muted:#6d6875;--line:#e2dee6;--accent:#ee4d2d;--accent-deep:#c93a1d;--thead:#f7f5f8;--side:#1a1225;--gutter:clamp(18px,4.5vw,56px);--display:"Archivo",system-ui,sans-serif;--text:"Manrope",system-ui,sans-serif;--ease:cubic-bezier(.23,1,.32,1)}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--text);font-size:15px;line-height:1.5;letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent-deep);color:#fff}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px;border-radius:6px}
+.wrap{width:100%;max-width:1220px;margin:0 auto;padding-inline:var(--gutter)}
+body.has-side{display:grid;grid-template-columns:250px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh}
+body.has-side .appside{grid-row:1/3}
+body.has-side .topbar,body.has-side main{grid-column:2;min-width:0;width:100%}
+.appside{background:var(--side);color:#dbe4f0;padding:22px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+.side-brand{display:flex;gap:11px;align-items:center;color:#fff}
+.side-brand b{font-family:var(--display);font-size:1.1rem;letter-spacing:-.02em;display:block;line-height:1.1}
+.side-brand small{color:#93a7bd;font-size:12px;font-weight:600}
+.brand-mark{width:36px;height:36px;border-radius:9px;background:var(--accent-deep);display:grid;place-items:center;color:#fff;flex:none}
+.brand-mark svg{width:20px;height:20px}
+.appside nav{margin-top:26px;display:grid;gap:4px}
+.appside nav a{color:#c3d0df;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:14px;transition:background 150ms var(--ease)}
+.appside nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+.appside nav a.active{background:var(--accent-deep);color:#fff}
+.side-user{margin-top:auto;display:flex;gap:11px;align-items:center;border-top:1px solid rgba(255,255,255,.12);padding-top:16px;color:#fff;font-size:14px}
+.side-user small{display:block;color:#93a7bd;font-size:12px;font-weight:600}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--gutter);background:var(--surface);border-bottom:1px solid var(--line)}
+body.has-side .topbar{background:transparent;border-bottom:0;padding-bottom:2px}
+.brand{display:inline-flex;gap:11px;align-items:center;font-family:var(--display);font-weight:850;font-size:1.05rem;letter-spacing:-.02em;color:var(--ink)}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-weight:700;font-size:13.5px;text-decoration:none}
+.back:hover{color:var(--accent-deep)}
+.back svg{width:15px;height:15px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep)}
+h1{font-family:var(--display);font-weight:850;font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.08;letter-spacing:-.03em;margin-top:8px}
+.lede{color:var(--muted);max-width:64ch;margin-top:10px;font-size:.98rem}
+.card,.panel-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.grid2,.controls{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin-top:26px}
+.controls{grid-template-columns:1.2fr 1fr}
+@media(max-width:880px){.grid2,.controls{grid-template-columns:1fr}}
+.card h2,.panel-card h2{font-family:var(--display);font-weight:800;font-size:1.02rem;letter-spacing:-.015em}
+.hint{color:var(--muted);font-size:13.5px;margin-top:6px}
+form .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(max-width:560px){form .fields{grid-template-columns:1fr}}
+.field{display:grid;gap:6px}
+.field label{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,textarea{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;width:100%}
+textarea{resize:vertical;min-height:120px;line-height:1.5;width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 17px;border-radius:8px;background:var(--accent-deep);color:#fff;font-weight:700;font-size:14px;border:1px solid var(--accent-deep);text-decoration:none;transition:filter 150ms var(--ease)}
+.btn:hover{filter:brightness(.92);color:#fff}
+.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--muted);filter:none}
+.btn:active{transform:scale(.98)}
+.btn.small{padding:7px 13px;font-size:13px}
+input[type=file]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.file-label{cursor:pointer}
+.status{margin-top:13px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.status b{color:var(--accent-deep)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:var(--thead);padding:1px 6px;border-radius:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent-deep);border-radius:12px;color:var(--ink);padding:16px 18px}
+.kpi .n{font-family:var(--display);font-weight:850;font-size:clamp(1.35rem,2.6vw,1.95rem);line-height:1.05;font-variant-numeric:tabular-nums}
+.kpi .n em{font-style:normal;color:var(--accent-deep)}
+.kpi .l{color:var(--muted);font-size:12.5px;margin-top:7px}
+.section{margin-top:34px}
+.section-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
+.section h2{font-family:var(--display);font-weight:800;font-size:clamp(1.15rem,2.2vw,1.45rem);letter-spacing:-.02em}
+.section .sub{color:var(--muted);max-width:62ch;margin-top:5px;font-size:14px}
+.table-wrap{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:auto;background:var(--surface);box-shadow:0 1px 2px rgba(16,24,40,.05)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:800;padding:14px 18px 4px}
+th,td{padding:10px 13px;text-align:left;border-top:1px solid var(--line);vertical-align:middle}
+thead th{border-top:0;background:var(--thead);font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+tbody tr:hover{background:rgba(20,22,19,.035)}
+td.num,th.num{text-align:right}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:3px 9px;white-space:nowrap;background:var(--surface)}
+.tag.hot{border-color:var(--accent-deep);color:var(--accent-deep)}
+.tag.ok{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.tag.soft{color:var(--muted)}
+.empty{padding:26px 18px;color:var(--muted);text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;background:var(--surface)}
+.chip b{color:var(--accent-deep)}
+select.status-sel{padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:700}
+.checks{display:grid;gap:10px;margin-top:14px}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:14px;cursor:pointer}
+.checks input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:var(--accent-deep)}
+.checks small{display:block;color:var(--muted);font-weight:500}
+.avatar{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:800;font-size:12.5px;flex:none;letter-spacing:.02em}
+.emp-cell{display:flex;gap:11px;align-items:center}
+.plat{display:inline-block;padding:2px 9px;border-radius:6px;font-size:11.5px;font-weight:800;color:#fff;background:#64748b;letter-spacing:.02em}
+.plat-shopee{background:#ee4d2d}.plat-lazada{background:#13137a}.plat-tiktokshop{background:#161823}
+.mini-input{width:150px!important;padding:8px 10px!important;border-radius:8px!important}
+.stock-in{width:76px!important;padding:7px 9px!important;border-radius:8px!important;text-align:right}
+.layout{display:grid;grid-template-columns:356px minmax(0,1fr);gap:18px;margin-top:26px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.case-btn{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;padding:15px;background:var(--surface);margin-top:12px;transition:border-color 150ms var(--ease)}
+.case-btn:hover{border-color:var(--muted)}
+.case-btn.active{border-color:var(--accent-deep);box-shadow:inset 3px 0 0 var(--accent-deep)}
+.case-btn .grow{flex:1;min-width:0}
+.case-btn .nm{font-family:var(--display);font-weight:800;font-size:1rem;letter-spacing:-.015em;display:block}
+.case-btn .meta{color:var(--muted);font-size:13px;display:block;margin-top:2px}
+.bar{height:8px;border-radius:99px;background:var(--thead);margin-top:11px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent-deep);border-radius:99px;transition:width 300ms var(--ease)}
+.case-btn .pct{font-size:12.5px;font-weight:800;color:var(--accent-deep);margin-top:7px;display:block}
+.phase{margin-top:22px}
+.phase h3{font-family:var(--display);font-weight:800;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-deep)}
+.task{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:9px;background:var(--surface)}
+.task.done{opacity:.6}
+.task.done .tt{text-decoration:line-through}
+.task input[type=checkbox]{width:19px;height:19px;flex:none;margin-top:2px;accent-color:var(--accent-deep);cursor:pointer}
+.task .tt{font-weight:700}
+.task .tm{color:var(--muted);font-size:13px;margin-top:2px}
+.task .grow{flex:1;min-width:0}
+.task .del{flex:none;color:var(--muted);font-weight:800;padding:4px 8px;border-radius:8px}
+.task .del:hover{color:var(--accent-deep)}
+.detail-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:flex-start}
+.detail-head h2{font-size:1.35rem}
+.foot{padding:40px 0 50px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:48px}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rownum{color:var(--muted);text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+@media(max-width:900px){
+  body.has-side{grid-template-columns:1fr}
+  body.has-side .appside{grid-row:auto;height:auto;position:static;padding:14px 18px}
+  .appside nav{margin-top:12px;grid-auto-flow:column;overflow-x:auto}
+  .appside nav a{white-space:nowrap;padding:8px 12px}
+  .side-user{display:none}
+  body.has-side .topbar,body.has-side main{grid-column:1}
+}
+@media print{.topbar,.appside,.no-print{display:none!important}body.has-side{display:block}body{background:#fff}.table-wrap{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.today-date{font-size:13px;font-weight:700;color:var(--muted)}
+.appside nav svg{width:16px;height:16px;vertical-align:-3px;margin-right:9px}
+#orders-body td:first-child{white-space:nowrap}
+
+
+.topbar{justify-content:flex-end}
+
+.back-fab{position:fixed;right:16px;bottom:16px;z-index:80;display:inline-flex;align-items:center;gap:8px;background:var(--accent-deep);color:#fff;text-decoration:none;font-weight:800;font-size:13.5px;padding:11px 18px;border-radius:999px;box-shadow:0 10px 26px rgba(16,24,40,.35);border:1px solid rgba(255,255,255,.25)}
+.back-fab:hover{filter:brightness(1.12)}
+.back-fab svg{width:15px;height:15px;flex:none}
+</style>
+</head>
+<body class="has-side">
+<aside class="appside" aria-label="SellerHub">
+  <div class="side-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><span><b>SellerHub</b><small>Order Sync</small></span></div>
+  <nav><a class="active" href="#packing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Packing queue</a><a href="#inventory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Inventory</a></nav>
+  <div class="side-user"><span class="avatar" style="background:#c93a1d" aria-hidden="true">GB</span><span><b>Gerome Blanco</b><small>Owner</small></span></div>
+</aside>
+<header class="topbar wrap">
+  
+  <span class="today-date" aria-label="Today"></span>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">Software &amp; Automation · Ecommerce Ops</p>
+  <h1>Seller Order Sync</h1>
+  <p class="lede">Every marketplace order in one packing queue. Stock is checked before you pack so you never oversell, courier tracking is recorded in one place, and the buyer message is drafted for you.</p>
+
+  <section class="card" id="tool" style="margin-top:26px" aria-labelledby="load-title">
+    <h2 id="load-title">Orders &amp; stock</h2>
+    <p class="hint">Start from the sample shop, or import orders CSV with columns <span style="font-family:ui-monospace,monospace;font-size:12px">order_id, platform, buyer, sku, qty, amount, courier</span>. Stock levels are editable below — packing an order deducts stock immediately.</p>
+    <div class="row">
+      <label class="btn ghost file-label" for="csv-input">Import orders CSV</label>
+      <input type="file" id="csv-input" accept=".csv,text/csv">
+      <button type="button" class="btn ghost" id="export-orders">Export orders CSV</button>
+      <button type="button" class="btn ghost" id="reset-sample">Reset sample shop</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="kpis" aria-label="Shop totals">
+    <div class="kpi"><p class="n" id="kpi-topack">–</p><p class="l">Orders to pack</p></div>
+    <div class="kpi"><p class="n" id="kpi-packed">–</p><p class="l">Packed, awaiting courier</p></div>
+    <div class="kpi"><p class="n" id="kpi-shipped">–</p><p class="l">Shipped (with tracking)</p></div>
+    <div class="kpi"><p class="n" id="kpi-low">–</p><p class="l">SKUs low on stock</p></div>
+  </section>
+
+  <section class="section" id="packing" aria-labelledby="orders-title">
+    <div class="section-head">
+      <h2 id="orders-title">Packing queue</h2>
+      <button type="button" class="btn ghost no-print" id="print-packing">Print packing list</button>
+    </div>
+    <p class="sub">Pack checks stock first — if stock is short, packing is blocked and the shortage is named. Add a tracking number, hit Ship, and copy the buyer message.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Order</th><th scope="col">Buyer</th><th scope="col">Item</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Amount</th><th scope="col">Courier / Tracking</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden">Actions</span></th></tr></thead>
+        <tbody id="orders-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="inventory" aria-labelledby="stock-title">
+    <h2 id="stock-title">Inventory</h2>
+    <p class="sub">Edit any stock count and it saves. “Low” means at or below the reorder point.</p>
+    <div class="table-wrap">
+      <table style="min-width:560px">
+        <thead><tr><th scope="col">SKU</th><th scope="col">Product</th><th scope="col" class="num">Stock</th><th scope="col" class="num">Reorder at</th><th scope="col">State</th></tr></thead>
+        <tbody id="stock-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="foot"><p>Sample shop, products and buyers are fictional. Orders and stock are stored only in this browser (localStorage). Built by Gerome Blanco · Software &amp; Automation Engineer.</p></footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "sellerOrderSync.v1";
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function money(n) { return "₱" + Number(n || 0).toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function splitLine(line) {
+    var out = [], cur = "", inQ = false, i, ch;
+    for (i = 0; i < line.length; i++) {
+      ch = line[i];
+      if (inQ) { if (ch === '"') { if (line[i + 1] === '"') { cur += '"'; i++; } else inQ = false; } else cur += ch; }
+      else if (ch === '"') inQ = true;
+      else if (ch === ",") { out.push(cur); cur = ""; }
+      else cur += ch;
+    }
+    out.push(cur); return out;
+  }
+  function downloadCSV(name, rows) {
+    var csv = rows.map(function (r) { return r.map(function (c) { c = String(c == null ? "" : c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(","); }).join("\r\n");
+    var blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+  }
+
+  function sample() {
+    return {
+      inventory: [
+        { sku: "TSH-ORG-M", name: "Organic Cotton Tee (M)", stock: 42, reorderAt: 10 },
+        { sku: "TSH-ORG-L", name: "Organic Cotton Tee (L)", stock: 8, reorderAt: 10 },
+        { sku: "MUG-11OZ", name: "Ceramic Mug 11oz", stock: 3, reorderAt: 10 },
+        { sku: "TOT-CNV", name: "Canvas Tote Bag", stock: 65, reorderAt: 15 },
+        { sku: "CAP-BLK", name: "Black Cap", stock: 21, reorderAt: 10 },
+        { sku: "NTB-A5", name: "Recycled Notebook A5", stock: 120, reorderAt: 25 }
+      ],
+      orders: [
+        { id: "SH-884120", platform: "Shopee", buyer: "J. Santos", sku: "TSH-ORG-M", qty: 2, amount: 1198, courier: "J&T Express", tracking: "", status: "new" },
+        { id: "LZ-552310", platform: "Lazada", buyer: "M. Aquino", sku: "MUG-11OZ", qty: 4, amount: 1796, courier: "Flash Express", tracking: "", status: "new" },
+        { id: "SH-884007", platform: "Shopee", buyer: "R. Villanueva", sku: "TOT-CNV", qty: 1, amount: 549, courier: "J&T Express", tracking: "", status: "new" },
+        { id: "TK-901122", platform: "TikTok Shop", buyer: "A. Lim", sku: "TSH-ORG-L", qty: 3, amount: 1797, courier: "SPX Express", tracking: "SPXPH22110045", status: "packed" },
+        { id: "SH-883540", platform: "Shopee", buyer: "C. Reyes", sku: "NTB-A5", qty: 5, amount: 1245, courier: "J&T Express", tracking: "JTEXP0098123", status: "shipped" },
+        { id: "LZ-551802", platform: "Lazada", buyer: "K. Dela Cruz", sku: "CAP-BLK", qty: 2, amount: 1398, courier: "Flash Express", tracking: "FLEX-778120", status: "delivered" }
+      ]
+    };
+  }
+
+  var state = { inventory: [], orders: [] };
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) { var arr = JSON.parse(raw); if (arr && arr.inventory && arr.orders) { state = arr; return; } }
+    } catch (e) { /* ignore */ }
+    state = sample(); save();
+  }
+  function invOf(sku) { return state.inventory.filter(function (i) { return i.sku === sku; })[0] || null; }
+  function setStatus(html) { document.getElementById("status").innerHTML = html; }
+
+  function slug(v) { return String(v || '').toLowerCase().replace(/[^a-z]/g, ''); }
+  function statusTag(o) {
+    if (o.status === "new") return '<span class="tag hot">To pack</span>';
+    if (o.status === "packed") return '<span class="tag">Packed</span>';
+    if (o.status === "shipped") return '<span class="tag ok">Shipped</span>';
+    if (o.status === "delivered") return '<span class="tag ok">Delivered</span>';
+    return '<span class="tag">' + esc(o.status) + "</span>";
+  }
+
+  function render() {
+    var tb = document.getElementById("orders-body");
+    var order = { new: 0, packed: 1, shipped: 2, delivered: 3 };
+    var orders = state.orders.slice().sort(function (a, b) { return (order[a.status] || 9) - (order[b.status] || 9); });
+    tb.innerHTML = orders.length ? orders.map(function (o) {
+      var inv = invOf(o.sku);
+      var short = inv && inv.stock < o.qty;
+      var actions = "";
+      if (o.status === "new") actions = '<button type="button" class="btn small pack-btn" data-id="' + esc(o.id) + '">Pack order</button>';
+      else if (o.status === "packed") actions = '<button type="button" class="btn small ship-btn" data-id="' + esc(o.id) + '">Mark shipped</button> <button type="button" class="btn ghost small msg-btn" data-id="' + esc(o.id) + '">Copy buyer message</button>';
+      else if (o.status === "shipped") actions = '<button type="button" class="btn ghost small" data-deliver="' + esc(o.id) + '">Mark delivered</button> <button type="button" class="btn ghost small msg-btn" data-id="' + esc(o.id) + '">Copy buyer message</button>';
+      else actions = '<span class="tag ok">Done</span>';
+      var trackCell = o.status === "new" || o.status === "packed"
+        ? '<input class="mini-input track-input" data-id="' + esc(o.id) + '" value="' + esc(o.tracking || "") + '" placeholder="Tracking no." aria-label="Tracking number for ' + esc(o.id) + '">'
+        : esc(o.tracking || "—");
+      return "<tr>" +
+        "<td><b>" + esc(o.id) + '</b><br><span class="plat plat-' + slug(o.platform) + '">' + esc(o.platform) + "</span></td>" +
+        "<td>" + esc(o.buyer) + "</td>" +
+        "<td>" + esc(o.sku) + (inv ? "<br><span style='color:var(--ink-soft);font-size:12.5px'>" + esc(inv.name) + " · stock " + inv.stock + "</span>" : '<br><span class="tag hot">Unknown SKU</span>') + (short ? '<br><span class="tag hot">Short by ' + (o.qty - inv.stock) + "</span>" : "") + "</td>" +
+        '<td class="num">' + o.qty + "</td>" +
+        '<td class="num">' + money(o.amount) + "</td>" +
+        "<td>" + esc(o.courier) + "<br>" + trackCell + "</td>" +
+        "<td>" + statusTag(o) + "</td>" +
+        "<td>" + actions + "</td></tr>";
+    }).join("") : '<tr><td colspan="8" class="empty">No orders yet — import a CSV or reset the sample shop.</td></tr>';
+
+    tb.querySelectorAll(".pack-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var o = state.orders.filter(function (x) { return x.id === b.getAttribute("data-id"); })[0];
+        var inv = o && invOf(o.sku);
+        if (!o) return;
+        if (!inv) { setStatus("<b>Cannot pack " + esc(o.id) + ".</b> SKU " + esc(o.sku) + " is not in inventory."); return; }
+        if (inv.stock < o.qty) { setStatus("<b>Packing blocked for " + esc(o.id) + ".</b> Only " + inv.stock + " × " + esc(o.sku) + " in stock, needs " + o.qty + ". Restock or edit inventory below."); return; }
+        inv.stock -= o.qty; o.status = "packed"; save(); render();
+        setStatus("<b>Packed " + esc(o.id) + ".</b> Stock for " + esc(o.sku) + " is now " + inv.stock + ". Add the tracking number and mark shipped when the courier collects it.");
+      });
+    });
+    tb.querySelectorAll(".track-input").forEach(function (inp) {
+      inp.addEventListener("change", function () {
+        var o = state.orders.filter(function (x) { return x.id === inp.getAttribute("data-id"); })[0];
+        if (o) { o.tracking = inp.value.trim(); save(); }
+      });
+    });
+    tb.querySelectorAll(".ship-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var o = state.orders.filter(function (x) { return x.id === b.getAttribute("data-id"); })[0];
+        if (!o) return;
+        var inp = tb.querySelector('.track-input[data-id="' + o.id + '"]');
+        if (inp) o.tracking = inp.value.trim();
+        if (!o.tracking) { setStatus("<b>Tracking number needed first.</b> Type it in the courier column for " + esc(o.id) + ", then mark shipped."); return; }
+        o.status = "shipped"; save(); render();
+        setStatus("<b>" + esc(o.id) + " shipped</b> via " + esc(o.courier) + " (" + esc(o.tracking) + "). Copy the buyer message from the row.");
+      });
+    });
+    tb.querySelectorAll("[data-deliver]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var o = state.orders.filter(function (x) { return x.id === b.getAttribute("data-deliver"); })[0];
+        if (o) { o.status = "delivered"; save(); render(); setStatus("<b>" + esc(o.id) + " marked delivered.</b>"); }
+      });
+    });
+    tb.querySelectorAll(".msg-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var o = state.orders.filter(function (x) { return x.id === b.getAttribute("data-id"); })[0];
+        if (!o) return;
+        var msg = "Hi " + o.buyer + "! Your order " + o.id + " has shipped via " + o.courier + ". Tracking no.: " + (o.tracking || "to follow") + ". Thank you for ordering — please confirm once it arrives. — Shop";
+        function done(ok) { setStatus(ok ? "<b>Buyer message copied</b> for " + esc(o.id) + "." : "<b>Copy blocked.</b> Message: " + esc(msg)); }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(function () { done(true); }, function () { done(false); });
+        else done(false);
+      });
+    });
+
+    var sb = document.getElementById("stock-body");
+    sb.innerHTML = state.inventory.map(function (inv) {
+      var low = inv.stock <= inv.reorderAt;
+      return "<tr><td><b>" + esc(inv.sku) + "</b></td><td>" + esc(inv.name) + "</td>" +
+        '<td class="num"><input class="stock-in" type="number" min="0" value="' + inv.stock + '" data-sku="' + esc(inv.sku) + '" aria-label="Stock for ' + esc(inv.sku) + '"></td>' +
+        '<td class="num">' + inv.reorderAt + "</td>" +
+        "<td>" + (low ? '<span class="tag hot">Low — restock</span>' : '<span class="tag ok">OK</span>') + "</td></tr>";
+    }).join("");
+    sb.querySelectorAll(".stock-in").forEach(function (inp) {
+      inp.addEventListener("change", function () {
+        var inv = invOf(inp.getAttribute("data-sku"));
+        var v = parseInt(inp.value, 10);
+        if (inv && isFinite(v) && v >= 0) { inv.stock = v; save(); render(); }
+      });
+    });
+
+    var toPack = state.orders.filter(function (o) { return o.status === "new"; }).length;
+    var packed = state.orders.filter(function (o) { return o.status === "packed"; }).length;
+    var shipped = state.orders.filter(function (o) { return o.status === "shipped" || o.status === "delivered"; }).length;
+    var lowCount = state.inventory.filter(function (i) { return i.stock <= i.reorderAt; }).length;
+    document.getElementById("kpi-topack").textContent = toPack;
+    document.getElementById("kpi-packed").textContent = packed;
+    document.getElementById("kpi-shipped").textContent = shipped;
+    document.getElementById("kpi-low").textContent = lowCount;
+  }
+
+  document.querySelector(".today-date").textContent = new Date().toLocaleDateString("en-PH", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+  load(); render();
+  setStatus("<b>Sample shop loaded.</b> Try packing order LZ-552310 — it needs 4 mugs but only 3 are in stock, so packing is blocked until you restock. SH-884120 packs cleanly.");
+
+  document.getElementById("reset-sample").addEventListener("click", function () {
+    state = sample(); save(); render();
+    setStatus("<b>Sample shop restored.</b>");
+  });
+  document.getElementById("print-packing").addEventListener("click", function () { window.print(); });
+  document.getElementById("export-orders").addEventListener("click", function () {
+    var rows = [["order_id", "platform", "buyer", "sku", "qty", "amount", "courier", "tracking", "status"]]
+      .concat(state.orders.map(function (o) { return [o.id, o.platform, o.buyer, o.sku, o.qty, Number(o.amount).toFixed(2), o.courier, o.tracking, o.status]; }));
+    downloadCSV("seller-orders.csv", rows);
+  });
+
+  document.getElementById("csv-input").addEventListener("change", function (ev) {
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var lines = String(reader.result || "").split(/\r\n|\n|\r/).filter(function (l) { return l.trim() !== ""; });
+      if (lines.length < 2) { setStatus("<b>No data rows.</b> Expected a header row plus order lines."); return; }
+      var head = splitLine(lines[0]).map(function (h) { return h.trim().toLowerCase().replace(/[^a-z0-9]/g, ""); });
+      function idx(names) { for (var i = 0; i < head.length; i++) if (names.indexOf(head[i]) !== -1) return i; return -1; }
+      var cId = idx(["orderid", "order", "id"]), cPl = idx(["platform"]), cBu = idx(["buyer", "customer", "name"]),
+          cSk = idx(["sku", "item", "product"]), cQt = idx(["qty", "quantity"]), cAm = idx(["amount", "total", "price"]),
+          cCo = idx(["courier", "carrier"]);
+      if (cId < 0 || cSk < 0) { setStatus("<b>Missing columns.</b> Need at least order_id and sku headers."); return; }
+      var added = 0, dup = 0, bad = 0;
+      lines.slice(1).forEach(function (line) {
+        var c = splitLine(line);
+        function g(i) { return i < 0 ? "" : String(c[i] || "").trim(); }
+        var o = {
+          id: g(cId), platform: g(cPl) || "Manual", buyer: g(cBu) || "—", sku: g(cSk),
+          qty: Math.max(1, parseInt(g(cQt), 10) || 1), amount: parseFloat(g(cAm)) || 0,
+          courier: g(cCo) || "—", tracking: "", status: "new"
+        };
+        if (!o.id || !o.sku) { bad++; return; }
+        if (state.orders.some(function (x) { return x.id === o.id; })) { dup++; return; }
+        state.orders.push(o); added++;
+      });
+      save(); render();
+      setStatus("<b>Imported " + added + " order(s);</b> skipped " + dup + " duplicate(s)" + (bad ? " and " + bad + " unreadable row(s)" : "") + ". Unknown SKUs are flagged in the queue.");
+    };
+    reader.onerror = function () { setStatus("<b>Could not read that file.</b>"); };
+    reader.readAsText(file);
+    ev.target.value = "";
+  });
+})();
+</script>
+<a class="back-fab" href="https://gerome-blanco.vercel.app" aria-label="Back to portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>Back to portfolio</a>
+</body>
+</html>
