@@ -13,7 +13,7 @@ export default function Landing() {
             <span className="grid size-[34px] place-items-center rounded-lg bg-brand text-white" aria-hidden="true"><Box className="size-[19px]" /></span>Order Sync
           </a>
           <div className="ml-auto hidden items-center gap-6 text-sm font-semibold text-[#c4b8d4] sm:flex">
-            <a className="hover:text-white" href="#features">Features</a>
+            <a className="hover:text-white" href="#/docs">Docs</a><a className="hover:text-white" href="#features">Features</a>
             <a className="hover:text-white" href="#how">How it works</a>
             <a className="hover:text-white" href="#problems">The problem</a>
           </div>
