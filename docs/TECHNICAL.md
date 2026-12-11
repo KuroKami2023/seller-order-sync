@@ -1,4 +1,4 @@
-# SellerHub (Seller Order Sync) — Technical Documentation
+# Seller Order Sync — Technical Documentation
 
 ## Purpose
 
@@ -9,7 +9,7 @@ A single-file, browser-local order queue for marketplace sellers: orders from Sh
 - **Form factor:** one static HTML file (`index.html`), vanilla HTML/CSS/JavaScript, no backend, no network calls, no marketplace API keys.
 - **State:** `{ inventory[], orders[] }` in memory, persisted to `localStorage` under `sellerOrderSync.v1`; seeded with a fictional sample shop on first load. `Reset sample shop` re-seeds.
 - **Rendering:** full re-render of queue, inventory, and KPIs on every mutation. Order status order (`new → packed → shipped → delivered`) drives queue sorting.
-- **Styling:** plum sidebar app shell (SellerHub brand) collapsing to a top bar under 900px; per-platform badge classes (`plat-shopee/lazada/tiktokshop`) derived from the platform string at render time.
+- **Styling:** plum sidebar app shell (Order Sync brand) collapsing to a top bar under 900px; per-platform badge classes (`plat-shopee/lazada/tiktokshop`) derived from the platform string at render time.
 
 ## Data model
 

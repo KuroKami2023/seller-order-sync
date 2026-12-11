@@ -1,4 +1,4 @@
-# SellerHub — Order Sync
+# Seller Order Sync
 
 One packing queue for Shopee, Lazada and TikTok Shop orders: stock is checked before you pack (short stock blocks the pack), courier tracking is captured once, and the buyer message is drafted for you.
 
